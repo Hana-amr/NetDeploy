@@ -1,0 +1,70 @@
+# NetDeploy – Checklist
+
+Overzicht van wat af is en wat nog moet.
+
+## Fase 1 – Fundament (tegen do 3/12)
+
+- [x] GitHub-repo aangemaakt en gecloned
+- [x] Mappenstructuur (`Public/`, `Private/`, `tests/`, `examples/`, `docs/`)
+- [x] README (probleem, oplossing, planning)
+- [x] checklist.md en development_log.md
+- [ ] JSON-formaat vastgelegd + `examples/basic-two-routers.json`
+- [ ] Handmatig experiment: container met en zonder `NET_ADMIN` → `ip route add` testen (tip docent)
+- [ ] Module-skelet: `NetDeploy.psd1` + `NetDeploy.psm1` laden zonder fouten 
+
+## Fase 2 – Inlezen en valideren (tegen do 10/12)
+
+- [ ] Configuratieparser (`Import-NetDeployConfig`): bestand bestaat, geldige JSON, standaardwaarden
+- [ ] IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
+- [ ] Logger (logbestand + console)
+- [ ] Validator (`Test-NetDeployConfig`):
+  - [ ] Dubbele IP-adressen
+  - [ ] Overlappende subnetten
+  - [ ] Hosts buiten hun subnet
+  - [ ] Verwijzingen naar niet-bestaande netwerken
+  - [ ] Router verwijst naar niet-bestaand netwerk
+  - [ ] Dubbele IP-adressen op routerinterfaces
+  - [ ] Routerinterface buiten toegewezen subnet
+  - [ ] Ontbrekende interfaceconfiguratie
+  - [ ] Routes naar onbestaande next hops
+- [ ] `examples/invalid-config.json` met bewuste fouten
+- [ ] Pester-tests voor parser, IP-hulpfuncties en validator
+
+## Fase 3 – Deployen en routing (tegen do 17/12)
+
+- [ ] Docker-wrapper (alle docker-commando's via één functie → mockbaar)
+- [ ] Preflight: Docker draait, image aanwezig, NET_ADMIN werkt, lab bestaat nog niet
+- [ ] Docker-netwerken aanmaken (subnet, gateway, label)
+- [ ] Router- en host-containers deployen en verbinden met de juiste netwerken
+- [ ] IP-adressen configureren (vaste IP's)
+- [ ] IP-forwarding activeren op routers
+- [ ] Statische routing via `docker exec`
+- [ ] Opruimen (`Remove-NetDeployLab`)
+- [ ] Pester-tests met gemockte Docker
+
+## Fase 4 – Testen en rapporteren (kerstvakantie)
+
+- [ ] Connectiviteitstesten (ping) vergelijken met verwachte resultaten
+- [ ] HTML-rapport: validatie, deployment, connectiviteit, verschillen
+- [ ] `Invoke-NetDeploy`: één commando voor alle fases
+- [ ] Stoppen bij validatiefouten + rollback bij deploymentfouten
+- [ ] Integratietest op een echte topologie
+- [ ] Alle Pester-tests groen
+
+## Fase 5 – Afwerking (do 7/1 – 11/1)
+
+- [ ] Feedback van coaching 7/1 verwerkt
+- [ ] README volledig (installatie, gebruik, JSON-formaat, ontwerpkeuzes)
+- [ ] Release/tag `v1.0`
+- [ ] Demo-scenario voor de verdediging uitgeschreven
+- [ ] Verdediging voorbereid: elk onderdeel kunnen uitleggen (zie development_log)
+
+## Extra's (enkel als het MVP af is)
+
+- [ ] GitHub Actions: Pester-unittests automatisch bij elke push
+- [ ] Geautomatiseerde controle van routingtabellen
+- [ ] Complexere voorbeeldtopologie (3+ routers)
+- [ ] Uitgebreidere rapportering met statistieken
+- [ ] Netwerkdiagram genereren
+- [ ] DNS-services binnen de topologie
+- [ ] Dynamische routing (bv. FRR/OSPF)
