@@ -68,6 +68,30 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Module-skelet: `NetDeploy.psd1` en `NetDeploy.psm1`
 
 ---
+## 2026-12-04 – Module-skelet
+
+**Gedaan**
+- Manifest `NetDeploy.psd1` gegenereerd met `New-ModuleManifest`
+- `NetDeploy.psm1` laadt alle scripts uit `Private/` en `Public/` en exporteert enkel de functies uit `Public/`
+- Eerste versie van `Invoke-NetDeploy` met verplichte parameter `-ConfigPath` en ingebouwde help
+
+**Waarom**
+- Scheiding Public/Private: de gebruiker kent maar één commando, de interne onderdelen
+  kunnen veranderen zonder dat de gebruiker er iets van merkt.
+- `PowerShellVersion = 7.0`: de module werkt enkel in PowerShell 7.
+- `[CmdletBinding()]` geeft de functie automatisch parameters zoals `-Verbose` en `-ErrorAction`.
+
+**Getest**
+- `Import-Module ./NetDeploy.psd1 -Force` → laadt zonder fouten
+- `Get-Command -Module NetDeploy` → enkel `Invoke-NetDeploy` (versie 0.1.0)
+- `Invoke-NetDeploy -ConfigPath ./examples/basic-two-routers.json` → werkt
+- `Get-Help Invoke-NetDeploy -Examples` → toont de help
+
+**Geleerd**
+- Na een aanpassing moet de module herladen worden met `Import-Module -Force`.
+
+**Volgende stap**
+- Fase 2: configuratieparser
 
 <!-- Sjabloon voor een nieuwe sessie:
 
