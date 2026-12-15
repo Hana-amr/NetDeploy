@@ -63,6 +63,7 @@ NetDeploy/
 ├── docs/
 │   ├── checklist.md          voortgang
 │   └── development_log.md    ontwikkellogboek
+|   └── research.md           onderzoek en experimenten  
 ├── .gitignore
 └── README.md
 ```
