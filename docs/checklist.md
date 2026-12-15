@@ -12,9 +12,9 @@ Overzicht van wat af is en wat nog moet.
 - [x] Handmatig experiment: container met en zonder `NET_ADMIN` → `ip route add` testen (tip docent)
 - [x] Module-skelet: `NetDeploy.psd1` + `NetDeploy.psm1` laden zonder fouten 
 
-## Fase 2 – Inlezen en valideren (tegen do 10/12)
+## Fase 2 – Inlezen en valideren (tegen do 17/12)
 
-- [ ] Configuratieparser (`Import-NetDeployConfig`): bestand bestaat, geldige JSON, standaardwaarden
+- [x] Configuratieparser (`Import-NetDeployConfig`): bestand bestaat, geldige JSON, standaardwaarden
 - [ ] IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
 - [ ] Logger (logbestand + console)
 - [ ] Validator (`Test-NetDeployConfig`):
@@ -30,7 +30,7 @@ Overzicht van wat af is en wat nog moet.
 - [ ] `examples/invalid-config.json` met bewuste fouten
 - [ ] Pester-tests voor parser, IP-hulpfuncties en validator
 
-## Fase 3 – Deployen en routing (tegen do 17/12)
+## Fase 3 – Deployen en routing (tegen do /12)
 
 - [ ] Docker-wrapper (alle docker-commando's via één functie → mockbaar)
 - [ ] Preflight: Docker draait, image aanwezig, NET_ADMIN werkt, lab bestaat nog niet
