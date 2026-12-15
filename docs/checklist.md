@@ -2,7 +2,7 @@
 
 Overzicht van wat af is en wat nog moet.
 
-## Fase 1 – Fundament (tegen do 3/12)
+## Fase 1 – Fundament (tegen vr 4/12)
 
 - [x] GitHub-repo aangemaakt en gecloned
 - [x] Mappenstructuur (`Public/`, `Private/`, `tests/`, `examples/`, `docs/`)
@@ -10,7 +10,7 @@ Overzicht van wat af is en wat nog moet.
 - [x] checklist.md en development_log.md
 - [x] JSON-formaat vastgelegd + `examples/basic-two-routers.json`
 - [x] Handmatig experiment: container met en zonder `NET_ADMIN` → `ip route add` testen (tip docent)
-- [ ] Module-skelet: `NetDeploy.psd1` + `NetDeploy.psm1` laden zonder fouten 
+- [x] Module-skelet: `NetDeploy.psd1` + `NetDeploy.psm1` laden zonder fouten 
 
 ## Fase 2 – Inlezen en valideren (tegen do 10/12)
 

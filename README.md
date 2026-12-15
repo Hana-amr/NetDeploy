@@ -65,6 +65,8 @@ NetDeploy/
 │   └── development_log.md    ontwikkellogboek
 |   └── research.md           onderzoek en experimenten  
 ├── .gitignore
+├── NetDeploy.psd1      module-manifest
+├── NetDeploy.psm1      laadt alle functies
 └── README.md
 ```
 
