@@ -93,6 +93,22 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 **Volgende stap**
 - Fase 2: configuratieparser
 
+## 2026-12-15 – Configuratieparser
+
+**Gedaan**
+- `Import-NetDeployConfig` (publiek commando) leest het JSON-bestand in
+- Controles: bestand bestaat, niet leeg, geldige JSON, JSON-object
+- Standaardwaarden: ontbrekende lijsten worden lege lijsten, standaardimage netshoot per node
+
+**Waarom**
+- De parser controleert enkel de vorm, de validator later de inhoud (één verantwoordelijkheid per onderdeel)
+- Eigen foutmeldingen met de bestandsnaam zijn duidelijker dan de technische fout van PowerShell
+- Publiek commando met prefix `NetDeploy`: bruikbaar zonder deployment, geen botsing met andere modules
+
+**Getest**
+- Geldig bestand → ingelezen, alle hosts kregen het standaardimage
+- Onbestaand bestand, kapotte JSON, leeg bestand en JSON-lijst → telkens een duidelijke fout
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
