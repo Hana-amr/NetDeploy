@@ -23,7 +23,9 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 
 ---
 
-## 2026-12-03 – JSON-formaat en voorbeeldtopologie
+## 2026-12-03
+
+## JSON-formaat en voorbeeldtopologie
 
 **Gedaan**
 - JSON-formaat vastgelegd met vijf onderdelen: `name`, `networks`, `routers`, `hosts` en `tests`
@@ -50,6 +52,20 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 
 **Volgende stap**
 - NET_ADMIN-experiment: testen of een container routes mag aanpassen
+
+## NIET_ADMIN-experiment
+
+**Gedaan**
+- Getest of containers routes mogen aanpassen en hoe IP-forwarding werkt (zie `docs/research.md`)
+
+**Geleerd**
+- Zonder `NET_ADMIN` geen routes aanpassen → alle containers krijgen deze capability
+- IP-forwarding kan enkel bij het starten aangezet worden (`--sysctl`), niet achteraf
+- Mijn verwachting dat forwarding standaard uit stond, klopte niet bij Docker Desktop.
+  Ik zet het toch altijd expliciet aan, zodat het op elke omgeving werkt.
+
+**Volgende stap**
+- Module-skelet: `NetDeploy.psd1` en `NetDeploy.psm1`
 
 ---
 
