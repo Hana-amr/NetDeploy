@@ -8,7 +8,7 @@ Overzicht van wat af is en wat nog moet.
 - [x] Mappenstructuur (`Public/`, `Private/`, `tests/`, `examples/`, `docs/`)
 - [x] README (probleem, oplossing, planning)
 - [x] checklist.md en development_log.md
-- [ ] JSON-formaat vastgelegd + `examples/basic-two-routers.json`
+- [x] JSON-formaat vastgelegd + `examples/basic-two-routers.json`
 - [ ] Handmatig experiment: container met en zonder `NET_ADMIN` → `ip route add` testen (tip docent)
 - [ ] Module-skelet: `NetDeploy.psd1` + `NetDeploy.psm1` laden zonder fouten 
 

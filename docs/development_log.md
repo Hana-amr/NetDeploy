@@ -23,6 +23,36 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 
 ---
 
+## 2026-12-03 – JSON-formaat en voorbeeldtopologie
+
+**Gedaan**
+- JSON-formaat vastgelegd met vijf onderdelen: `name`, `networks`, `routers`, `hosts` en `tests`
+- Voorbeeldtopologie `examples/basic-two-routers.json` gemaakt: twee routers (R1, R2),
+  vier netwerken (lan1, lan2, lan3, transit), drie hosts (PC1, PC2, Server1) en drie testen
+
+**Waarom**
+- Routers krijgen `.254` en niet `.1`: Docker gebruikt het `.1`-adres van elk subnet zelf
+  als gateway naar de host. Dat adres gebruiken zou een conflict geven.
+- Een transitnetwerk verbindt R1 en R2, zodat verkeer echt over meerdere routers moet.
+- Routes staan in beide richtingen: anders komt een ping wel aan, maar het antwoord niet terug.
+- R1 heeft bewust geen route naar lan3. Daardoor kan PC1 Server1 niet bereiken,
+  wat ik test met `"expect": "unreachable"`.
+
+**Getest**
+- Controle of de JSON geldig is:
+  `Get-Content examples/basic-two-routers.json -Raw | ConvertFrom-Json`
+  → alle onderdelen worden correct ingelezen.
+- Geneste onderdelen bekeken met `$c.routers[0].interfaces` en `$c.routers[0].routes`.
+
+**Geleerd**
+- PowerShell toont geneste lijsten als `System.Object[]`. Dat is geen fout,
+  je kan ze bekijken door de eigenschap apart op te vragen.
+
+**Volgende stap**
+- NET_ADMIN-experiment: testen of een container routes mag aanpassen
+
+---
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
