@@ -154,6 +154,83 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Vier berichten met elk niveau → juiste kleuren in de console, alle regels in het logbestand
 - `git status` toont `logs/` niet → `.gitignore` werkt
 
+**Volgende stap**
+- Validator (`Test-NetDeployConfig`)
+
+## 2026-12-16
+
+## Validator deel A: netwerkcontroles
+
+**Gedaan**
+- `Public/Test-NetDeployConfig.ps1`: publiek commando, geeft per controle Passed/Message terug, met `-Quiet` enkel True/False
+- `Private/Validator.ps1`: `Test-NetworkDefinitions` controleert of er netwerken zijn, unieke namen, geldige subnetten en overlap
+
+**Waarom**
+- De validator zoekt alle fouten in één keer, zodat de gebruiker alles tegelijk kan verbeteren
+- Een vaste lijst met controles maakt het mogelijk om ook geslaagde controles te tonen (nodig voor het rapport)
+- Parameter sets: `-Path` voor de gebruiker, `-Config` voor `Invoke-NetDeploy` (bestand maar één keer lezen)
+- Elk paar netwerken wordt maar één keer vergeleken (`$j = $i + 1`)
+
+**Getest**
+- Voorbeeldtopologie → alle controles geslaagd, `-Quiet` geeft True
+- Bestand met dubbele naam, fout subnet en overlap → drie fouten gevonden, `-Quiet` geeft False
+
+## Validator deel B: hosts en dubbele IP's
+
+**Gedaan**
+- `Get-NetworkMap`: opzoektabel netwerknaam → netwerk (met geldig subnet ja/nee)
+- `Get-AddressIssue`: controleert of een IP bruikbaar is in een netwerk
+- `Test-HostDefinitions`: host verwijst naar bestaand netwerk, IP binnen subnet
+- `Test-DuplicateIps`: dubbele IP's over hosts en routerinterfaces heen
+
+**Waarom**
+- Netwerk-, broadcast- en Docker-gatewayadres liggen binnen het subnet, maar zijn niet bruikbaar
+- Een host die naar een netwerk met een fout subnet verwijst, geeft geen extra melding:
+  die fout werd al gemeld (geen dubbele meldingen)
+- `Get-AddressIssue` wordt ook gebruikt voor routerinterfaces: de logica staat op één plaats
+- Dubbele IP's bij enkel routers vallen onder een aparte controle, zoals in mijn voorstel
+
+**Getest**
+- Voorbeeldtopologie → nog steeds alles geslaagd
+- Testbestand met zes bewuste fouten → alle zes gevonden
+
+## Validator deel C: routers en gateways
+
+**Gedaan**
+- `Test-NodeNames`: routers en hosts hebben een unieke naam
+- `Test-RouterDefinitions`: interfaces (aanwezig, bestaand netwerk, binnen subnet, max. één per netwerk)
+  en statische routes (geldige bestemming, next hop bestaat en is rechtstreeks bereikbaar)
+- `Test-HostGateways`: gateway van een host is een routerinterface in het subnet van de host
+
+**Waarom**
+- Een next hop moet rechtstreeks bereikbaar zijn: een router kan alleen doorsturen naar
+  iemand in een netwerk waarop hij zelf aangesloten is
+- Een foute gateway zou pas bij het testen opvallen; nu wordt het vooraf gevonden
+- Unieke namen: ze worden later Docker-containernamen. Hashtables zijn niet hoofdlettergevoelig,
+  dus R1 en r1 tellen als dubbel
+- `Where-Object { $_ }` filtert lege elementen weg als `interfaces` of `routes` ontbreekt
+
+**Getest**
+- Voorbeeldtopologie → alles geslaagd
+- Testbestand met 10 bewuste routerfouten → alle 10 gevonden
+
+**Geleerd**
+- `"${label}:"`: zonder accolades leest PowerShell `$label:` als een variabele uit een "schijf" (zoals `$env:`)
+- Member enumeration: `$Config.routers.interfaces.ip` haalt alle IP's van alle routers in één keer op
+
+## Voorbeeld met bewuste fouten
+
+**Gedaan**
+- `examples/invalid-config.json`: één bewuste fout per controle uit mijn voorstel (9 fouten)
+
+**Waarom**
+- Demobestand: met één commando toon ik dat de validator alle fouten uit mijn voorstel vindt
+- Eén fout per controle, zodat ik ze tijdens de demo één voor één kan aanwijzen
+
+**Getest**
+- `Test-NetDeployConfig -Path ./examples/invalid-config.json` → precies 9 fouten,
+  de 4 aanvullende controles geslaagd
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel

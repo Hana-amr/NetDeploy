@@ -17,17 +17,21 @@ Overzicht van wat af is en wat nog moet.
 - [x] Configuratieparser (`Import-NetDeployConfig`): bestand bestaat, geldige JSON, standaardwaarden
 - [x] IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
 - [x] Logger (logbestand + console)
-- [ ] Validator (`Test-NetDeployConfig`):
-  - [ ] Dubbele IP-adressen
-  - [ ] Overlappende subnetten
-  - [ ] Hosts buiten hun subnet
-  - [ ] Verwijzingen naar niet-bestaande netwerken
-  - [ ] Router verwijst naar niet-bestaand netwerk
-  - [ ] Dubbele IP-adressen op routerinterfaces
-  - [ ] Routerinterface buiten toegewezen subnet
-  - [ ] Ontbrekende interfaceconfiguratie
-  - [ ] Routes naar onbestaande next hops
-- [ ] `examples/invalid-config.json` met bewuste fouten
+- [x] Validator (`Test-NetDeployConfig`):
+  - [x] Dubbele IP-adressen
+  - [x] Overlappende subnetten
+  - [x] Hosts buiten hun subnet
+  - [x] Verwijzingen naar niet-bestaande netwerken
+  - [x] Router verwijst naar niet-bestaand netwerk
+  - [x] Dubbele IP-adressen op routerinterfaces
+  - [x] Routerinterface buiten toegewezen subnet
+  - [x] Ontbrekende interfaceconfiguratie
+  - [x] Routes naar onbestaande next hops
+  - [x] Geldige subnetnotatie
+  - [x] Unieke namen voor netwerken, routers en hosts
+  - [x] Netwerk-, broadcast- en Docker-gatewayadres geweigerd
+  - [x] Host-gateway is een routerinterface in het eigen subnet
+- [x] `examples/invalid-config.json` met bewuste fouten
 - [ ] Pester-tests voor parser, IP-hulpfuncties en validator
 
 ## Fase 3 – Deployen en routing (tegen do /12)
