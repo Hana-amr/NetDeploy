@@ -154,6 +154,25 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Vier berichten met elk niveau → juiste kleuren in de console, alle regels in het logbestand
 - `git status` toont `logs/` niet → `.gitignore` werkt
 
+**Volgende stap**
+- Validator (`Test-NetDeployConfig`)
+
+## 2026-12-16 – Validator deel A: netwerkcontroles
+
+**Gedaan**
+- `Public/Test-NetDeployConfig.ps1`: publiek commando, geeft per controle Passed/Message terug, met `-Quiet` enkel True/False
+- `Private/Validator.ps1`: `Test-NetworkDefinitions` controleert of er netwerken zijn, unieke namen, geldige subnetten en overlap
+
+**Waarom**
+- De validator zoekt alle fouten in één keer, zodat de gebruiker alles tegelijk kan verbeteren
+- Een vaste lijst met controles maakt het mogelijk om ook geslaagde controles te tonen (nodig voor het rapport)
+- Parameter sets: `-Path` voor de gebruiker, `-Config` voor `Invoke-NetDeploy` (bestand maar één keer lezen)
+- Elk paar netwerken wordt maar één keer vergeleken (`$j = $i + 1`)
+
+**Getest**
+- Voorbeeldtopologie → alle controles geslaagd, `-Quiet` geeft True
+- Bestand met dubbele naam, fout subnet en overlap → drie fouten gevonden, `-Quiet` geeft False
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel

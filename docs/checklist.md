@@ -19,7 +19,9 @@ Overzicht van wat af is en wat nog moet.
 - [x] Logger (logbestand + console)
 - [ ] Validator (`Test-NetDeployConfig`):
   - [ ] Dubbele IP-adressen
-  - [ ] Overlappende subnetten
+  - [x] Overlappende subnetten
+  - [x] Geldige subnetnotatie
+  - [x] Unieke namen
   - [ ] Hosts buiten hun subnet
   - [ ] Verwijzingen naar niet-bestaande netwerken
   - [ ] Router verwijst naar niet-bestaand netwerk
