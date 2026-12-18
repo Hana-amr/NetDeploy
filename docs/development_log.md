@@ -109,6 +109,9 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Geldig bestand → ingelezen, alle hosts kregen het standaardimage
 - Onbestaand bestand, kapotte JSON, leeg bestand en JSON-lijst → telkens een duidelijke fout
 
+**Volgende stap**
+- IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
+
 ## 2026-12-16 – IP-hulpfuncties
 
 **Gedaan**
@@ -131,6 +134,26 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 **Geleerd**
 - In PowerShell 7 mag `?` in een variabelenaam staan: `"$correct?"` werkt niet,
   `"${correct}?"` wel
+
+**Volgende stap**
+- Logger (logbestand + console)
+
+## 2026-12-16 – Logger
+
+**Gedaan**
+- `Private/Logger.ps1`: `Initialize-Log` maakt per run een logbestand met datum en tijd,
+  `Write-Log` schrijft naar de console (met kleur) en naar het logbestand
+
+**Waarom**
+- Console: de gebruiker ziet live wat er gebeurt. Logbestand: achteraf nalezen wat er misliep.
+- `$script:LogFile` hoort bij de hele module, zodat `Write-Log` het bestand van `Initialize-Log` kent
+- Eén bestand per run: oude logs worden nooit overschreven
+- `[ValidateSet]` laat enkel de niveaus Info, Success, Warning en Error toe
+
+**Getest**
+- Vier berichten met elk niveau → juiste kleuren in de console, alle regels in het logbestand
+- `git status` toont `logs/` niet → `.gitignore` werkt
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel

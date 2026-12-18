@@ -16,7 +16,7 @@ Overzicht van wat af is en wat nog moet.
 
 - [x] Configuratieparser (`Import-NetDeployConfig`): bestand bestaat, geldige JSON, standaardwaarden
 - [x] IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
-- [ ] Logger (logbestand + console)
+- [x] Logger (logbestand + console)
 - [ ] Validator (`Test-NetDeployConfig`):
   - [ ] Dubbele IP-adressen
   - [ ] Overlappende subnetten
