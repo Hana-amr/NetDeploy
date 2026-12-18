@@ -15,7 +15,7 @@ Overzicht van wat af is en wat nog moet.
 ## Fase 2 – Inlezen en valideren (tegen do 17/12)
 
 - [x] Configuratieparser (`Import-NetDeployConfig`): bestand bestaat, geldige JSON, standaardwaarden
-- [ ] IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
+- [x] IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
 - [ ] Logger (logbestand + console)
 - [ ] Validator (`Test-NetDeployConfig`):
   - [ ] Dubbele IP-adressen
