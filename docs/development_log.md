@@ -109,6 +109,28 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Geldig bestand → ingelezen, alle hosts kregen het standaardimage
 - Onbestaand bestand, kapotte JSON, leeg bestand en JSON-lijst → telkens een duidelijke fout
 
+## 2026-12-16 – IP-hulpfuncties
+
+**Gedaan**
+- `Private/IpTools.ps1`: geldig IP controleren, IP ↔ getal, CIDR ontleden,
+  IP binnen subnet, overlap van subnetten, Docker-gateway bepalen
+
+**Waarom**
+- Een IP-adres omzetten naar een getal maakt rekenen en vergelijken eenvoudig:
+  - grootte = 2^(32 − prefix)
+  - netwerkadres = IP − (IP mod grootte)
+  - broadcast = netwerkadres + grootte − 1
+- Private functies: alleen de validator heeft ze nodig, niet de gebruiker
+- `[long]` in plaats van `[int]`: IP-adressen gaan tot ~4,3 miljard, een int maar tot ~2,1 miljard
+- Een subnet dat geen netwerkadres is (bv. 10.10.1.5/24) wordt geweigerd, met de juiste waarde als suggestie
+
+**Getest**
+- Via `& (Get-Module NetDeploy) { ... }`, om private functies binnen de module uit te voeren
+- Alle controles gaven het verwachte resultaat
+
+**Geleerd**
+- In PowerShell 7 mag `?` in een variabelenaam staan: `"$correct?"` werkt niet,
+  `"${correct}?"` wel
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
