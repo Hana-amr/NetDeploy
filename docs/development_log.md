@@ -218,6 +218,18 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - `"${label}:"`: zonder accolades leest PowerShell `$label:` als een variabele uit een "schijf" (zoals `$env:`)
 - Member enumeration: `$Config.routers.interfaces.ip` haalt alle IP's van alle routers in één keer op
 
+## Voorbeeld met bewuste fouten
+
+**Gedaan**
+- `examples/invalid-config.json`: één bewuste fout per controle uit mijn voorstel (9 fouten)
+
+**Waarom**
+- Demobestand: met één commando toon ik dat de validator alle fouten uit mijn voorstel vindt
+- Eén fout per controle, zodat ik ze tijdens de demo één voor één kan aanwijzen
+
+**Getest**
+- `Test-NetDeployConfig -Path ./examples/invalid-config.json` → precies 9 fouten,
+  de 4 aanvullende controles geslaagd
 
 <!-- Sjabloon voor een nieuwe sessie:
 

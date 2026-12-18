@@ -31,7 +31,7 @@ Overzicht van wat af is en wat nog moet.
   - [x] Unieke namen voor netwerken, routers en hosts
   - [x] Netwerk-, broadcast- en Docker-gatewayadres geweigerd
   - [x] Host-gateway is een routerinterface in het eigen subnet
-- [ ] `examples/invalid-config.json` met bewuste fouten
+- [x] `examples/invalid-config.json` met bewuste fouten
 - [ ] Pester-tests voor parser, IP-hulpfuncties en validator
 
 ## Fase 3 – Deployen en routing (tegen do /12)
