@@ -157,7 +157,9 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 **Volgende stap**
 - Validator (`Test-NetDeployConfig`)
 
-## 2026-12-16 – Validator deel A: netwerkcontroles
+## 2026-12-16
+
+## Validator deel A: netwerkcontroles
 
 **Gedaan**
 - `Public/Test-NetDeployConfig.ps1`: publiek commando, geeft per controle Passed/Message terug, met `-Quiet` enkel True/False
@@ -172,6 +174,25 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 **Getest**
 - Voorbeeldtopologie → alle controles geslaagd, `-Quiet` geeft True
 - Bestand met dubbele naam, fout subnet en overlap → drie fouten gevonden, `-Quiet` geeft False
+
+## Validator deel B: hosts en dubbele IP's
+
+**Gedaan**
+- `Get-NetworkMap`: opzoektabel netwerknaam → netwerk (met geldig subnet ja/nee)
+- `Get-AddressIssue`: controleert of een IP bruikbaar is in een netwerk
+- `Test-HostDefinitions`: host verwijst naar bestaand netwerk, IP binnen subnet
+- `Test-DuplicateIps`: dubbele IP's over hosts en routerinterfaces heen
+
+**Waarom**
+- Netwerk-, broadcast- en Docker-gatewayadres liggen binnen het subnet, maar zijn niet bruikbaar
+- Een host die naar een netwerk met een fout subnet verwijst, geeft geen extra melding:
+  die fout werd al gemeld (geen dubbele meldingen)
+- `Get-AddressIssue` wordt ook gebruikt voor routerinterfaces: de logica staat op één plaats
+- Dubbele IP's bij enkel routers vallen onder een aparte controle, zoals in mijn voorstel
+
+**Getest**
+- Voorbeeldtopologie → nog steeds alles geslaagd
+- Testbestand met zes bewuste fouten → alle zes gevonden
 
 <!-- Sjabloon voor een nieuwe sessie:
 

@@ -26,14 +26,20 @@ function Test-NetDeployConfig {
     }
 
     # Alle controles, in de volgorde waarin ze in het rapport verschijnen
-    $allChecks = @(
+        $allChecks = @(
         'Netwerken gedefinieerd'
         'Unieke namen'
         'Geldige subnetnotatie'
         'Overlappende subnetten'
+        'Verwijzingen naar niet-bestaande netwerken'
+        'Hosts binnen hun subnet'
+        'Dubbele IP-adressen'
+        'Dubbele IP-adressen op routerinterfaces'
     )
 
-    $errors = @(Test-NetworkDefinitions -Config $Config)
+    $errors = @(Test-NetworkDefinitions -Config $Config) +
+              @(Test-HostDefinitions    -Config $Config) +
+              @(Test-DuplicateIps       -Config $Config)
 
     if ($Quiet) {
         return ($errors.Count -eq 0)

@@ -18,14 +18,14 @@ Overzicht van wat af is en wat nog moet.
 - [x] IP-hulpfuncties (IP ↔ getal, CIDR, binnen subnet, overlap)
 - [x] Logger (logbestand + console)
 - [ ] Validator (`Test-NetDeployConfig`):
-  - [ ] Dubbele IP-adressen
+  - [x] Dubbele IP-adressen
   - [x] Overlappende subnetten
   - [x] Geldige subnetnotatie
   - [x] Unieke namen
-  - [ ] Hosts buiten hun subnet
-  - [ ] Verwijzingen naar niet-bestaande netwerken
+  - [x] Hosts buiten hun subnet
+  - [x] Verwijzingen naar niet-bestaande netwerken
   - [ ] Router verwijst naar niet-bestaand netwerk
-  - [ ] Dubbele IP-adressen op routerinterfaces
+  - [x] Dubbele IP-adressen op routerinterfaces
   - [ ] Routerinterface buiten toegewezen subnet
   - [ ] Ontbrekende interfaceconfiguratie
   - [ ] Routes naar onbestaande next hops
