@@ -194,6 +194,31 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Voorbeeldtopologie → nog steeds alles geslaagd
 - Testbestand met zes bewuste fouten → alle zes gevonden
 
+## Validator deel C: routers en gateways
+
+**Gedaan**
+- `Test-NodeNames`: routers en hosts hebben een unieke naam
+- `Test-RouterDefinitions`: interfaces (aanwezig, bestaand netwerk, binnen subnet, max. één per netwerk)
+  en statische routes (geldige bestemming, next hop bestaat en is rechtstreeks bereikbaar)
+- `Test-HostGateways`: gateway van een host is een routerinterface in het subnet van de host
+
+**Waarom**
+- Een next hop moet rechtstreeks bereikbaar zijn: een router kan alleen doorsturen naar
+  iemand in een netwerk waarop hij zelf aangesloten is
+- Een foute gateway zou pas bij het testen opvallen; nu wordt het vooraf gevonden
+- Unieke namen: ze worden later Docker-containernamen. Hashtables zijn niet hoofdlettergevoelig,
+  dus R1 en r1 tellen als dubbel
+- `Where-Object { $_ }` filtert lege elementen weg als `interfaces` of `routes` ontbreekt
+
+**Getest**
+- Voorbeeldtopologie → alles geslaagd
+- Testbestand met 10 bewuste routerfouten → alle 10 gevonden
+
+**Geleerd**
+- `"${label}:"`: zonder accolades leest PowerShell `$label:` als een variabele uit een "schijf" (zoals `$env:`)
+- Member enumeration: `$Config.routers.interfaces.ip` haalt alle IP's van alle routers in één keer op
+
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel

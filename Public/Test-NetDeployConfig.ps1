@@ -26,19 +26,27 @@ function Test-NetDeployConfig {
     }
 
     # Alle controles, in de volgorde waarin ze in het rapport verschijnen
-        $allChecks = @(
+           $allChecks = @(
         'Netwerken gedefinieerd'
         'Unieke namen'
         'Geldige subnetnotatie'
         'Overlappende subnetten'
         'Verwijzingen naar niet-bestaande netwerken'
         'Hosts binnen hun subnet'
+        'Host-gateway geldig'
+        'Ontbrekende interfaceconfiguratie'
+        'Router verwijst naar niet-bestaand netwerk'
+        'Routerinterface binnen toegewezen subnet'
         'Dubbele IP-adressen'
         'Dubbele IP-adressen op routerinterfaces'
+        'Routes naar onbestaande next hops'
     )
 
     $errors = @(Test-NetworkDefinitions -Config $Config) +
+              @(Test-NodeNames          -Config $Config) +
               @(Test-HostDefinitions    -Config $Config) +
+              @(Test-HostGateways       -Config $Config) +
+              @(Test-RouterDefinitions  -Config $Config) +
               @(Test-DuplicateIps       -Config $Config)
 
     if ($Quiet) {

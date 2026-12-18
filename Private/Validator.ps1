@@ -49,6 +49,7 @@ function Test-NetworkDefinitions {
         }
     }
 }
+
 function Get-NetworkMap {
     # Opzoektabel: netwerknaam -> @{ Network = het netwerk; Valid = geldig subnet? }
     param($Config)
@@ -157,6 +158,126 @@ function Test-DuplicateIps {
         }
         else {
             New-ValidationError 'Dubbele IP-adressen' "IP $ip wordt meerdere keren gebruikt: $labels."
+        }
+    }
+}
+
+function Test-NodeNames {
+    # Routers en hosts moeten een unieke naam hebben (wordt later de containernaam).
+    param($Config)
+
+    $seen = @{}
+    foreach ($node in @($Config.routers) + @($Config.hosts)) {
+        if (-not $node.name) {
+            New-ValidationError 'Unieke namen' 'Een router of host heeft geen naam.'
+            continue
+        }
+        if ($seen.ContainsKey($node.name)) {
+            New-ValidationError 'Unieke namen' "Naam '$($node.name)' wordt meerdere keren gebruikt (routers en hosts moeten unieke namen hebben)."
+            continue
+        }
+        $seen[$node.name] = $true
+    }
+}
+
+function Test-RouterDefinitions {
+    # Controleert per router: interfaces en statische routes.
+    param($Config)
+
+    $networks = Get-NetworkMap -Config $Config
+
+    # Alle IP-adressen in de topologie (om te controleren of een next hop bestaat)
+    $allIps = @(@($Config.hosts.ip) + @($Config.routers.interfaces.ip) | Where-Object { $_ })
+
+    foreach ($r in $Config.routers) {
+        $name = if ($r.name) { $r.name } else { '<zonder naam>' }
+
+        # --- Interfaces -----------------------------------------------------
+        $interfaces = @($r.interfaces | Where-Object { $_ })
+        if ($interfaces.Count -eq 0) {
+            New-ValidationError 'Ontbrekende interfaceconfiguratie' "Router '$name' heeft geen interfaces."
+            continue
+        }
+
+        $connected = @()   # subnetten waarop de router rechtstreeks aangesloten is
+        $seenNetworks = @{}
+
+        foreach ($iface in $interfaces) {
+            if (-not $iface.network -or -not $iface.ip) {
+                New-ValidationError 'Ontbrekende interfaceconfiguratie' "Router '$name' heeft een interface zonder 'network' of 'ip'."
+                continue
+            }
+            if (-not $networks.ContainsKey($iface.network)) {
+                New-ValidationError 'Router verwijst naar niet-bestaand netwerk' "Router '$name' verwijst naar onbestaand netwerk '$($iface.network)'."
+                continue
+            }
+            if ($seenNetworks.ContainsKey($iface.network)) {
+                New-ValidationError 'Ontbrekende interfaceconfiguratie' "Router '$name' heeft meerdere interfaces in netwerk '$($iface.network)'."
+                continue
+            }
+            $seenNetworks[$iface.network] = $true
+
+            $entry = $networks[$iface.network]
+            if (-not $entry.Valid) { continue }   # subnetfout werd al gemeld
+
+            $issue = Get-AddressIssue -Ip $iface.ip -Network $entry.Network
+            if ($issue) {
+                New-ValidationError 'Routerinterface binnen toegewezen subnet' "Router '$name': $issue."
+                continue
+            }
+            $connected += $entry.Network.subnet
+        }
+
+        # --- Statische routes -----------------------------------------------
+        foreach ($route in @($r.routes | Where-Object { $_ })) {
+            $label = "Router '$name', route naar '$($route.destination)'"
+
+            try {
+                $null = ConvertFrom-Cidr $route.destination
+            }
+            catch {
+                New-ValidationError 'Geldige subnetnotatie' "${label}: $($_.Exception.Message)"
+            }
+
+            if (-not (Test-IPv4Address $route.nextHop)) {
+                New-ValidationError 'Routes naar onbestaande next hops' "${label}: next hop '$($route.nextHop)' is geen geldig IPv4-adres."
+                continue
+            }
+            if ($route.nextHop -notin $allIps) {
+                New-ValidationError 'Routes naar onbestaande next hops' "${label}: next hop $($route.nextHop) bestaat niet in de topologie."
+                continue
+            }
+
+            $direct = @($connected | Where-Object { Test-IpInSubnet $route.nextHop $_ })
+            if ($direct.Count -eq 0) {
+                New-ValidationError 'Routes naar onbestaande next hops' "${label}: next hop $($route.nextHop) ligt niet in een netwerk waarop de router rechtstreeks aangesloten is."
+            }
+        }
+    }
+}
+
+function Test-HostGateways {
+    # De gateway van een host moet een routerinterface in het subnet van die host zijn.
+    param($Config)
+
+    $networks  = Get-NetworkMap -Config $Config
+    $routerIps = @($Config.routers.interfaces.ip | Where-Object { $_ })
+
+    foreach ($h in $Config.hosts) {
+        if (-not $h.gateway) { continue }   # een host zonder gateway mag
+        if (-not $h.network -or -not $networks.ContainsKey($h.network)) { continue }
+        if (-not $networks[$h.network].Valid) { continue }
+
+        $subnet = $networks[$h.network].Network.subnet
+
+        if (-not (Test-IPv4Address $h.gateway)) {
+            New-ValidationError 'Host-gateway geldig' "Host '$($h.name)': gateway '$($h.gateway)' is geen geldig IPv4-adres."
+        }
+        elseif (-not (Test-IpInSubnet $h.gateway $subnet)) {
+            New-ValidationError 'Host-gateway geldig' "Host '$($h.name)': gateway $($h.gateway) ligt niet in het subnet van de host ($subnet)."
+        }
+        elseif ($h.gateway -notin $routerIps) {
+            New-ValidationError 'Host-gateway geldig' "Host '$($h.name)': gateway $($h.gateway) is geen IP-adres van een routerinterface."
         }
     }
 }
