@@ -231,6 +231,27 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - `Test-NetDeployConfig -Path ./examples/invalid-config.json` → precies 9 fouten,
   de 4 aanvullende controles geslaagd
 
+## 2026-12-18 – Pester-tests
+
+**Gedaan**
+- `tests/IpTools.Tests.ps1` (17 tests), `tests/ConfigParser.Tests.ps1` (9 tests),
+  `tests/Validator.Tests.ps1` (19 tests): samen 45 tests, allemaal geslaagd
+
+**Waarom**
+- Automatische tests vervangen het handmatig opnieuw typen: na elke aanpassing toont
+  `Invoke-Pester` meteen of ik iets kapotgemaakt heb
+- Per functie positieve en negatieve tests (wat moet lukken en wat geweigerd moet worden)
+- Private functies testen met `InModuleScope`
+- `$TestDrive`: tijdelijke map die Pester zelf opruimt, voor testbestanden
+- Validator: per test een verse geldige topologie met één bewuste fout,
+  zodat tests onafhankelijk zijn en een rode test meteen de kapotte controle aanwijst
+- Een test op `invalid-config.json` beschermt mijn demobestand
+
+**Geleerd**
+- Pester 6.3.0 werd geïnstalleerd (nieuwste versie) en werkt met dezelfde schrijfwijze als Pester 5
+- Een foutmelding testen: `{ ... } | Should -Throw '*tekst*'`, met een scriptblok
+- `ConvertTo-Json` gaat standaard maar 2 niveaus diep: `-Depth 10` nodig voor de routers
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
