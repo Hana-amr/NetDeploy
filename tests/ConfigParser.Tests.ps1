@@ -1,6 +1,6 @@
 BeforeAll {
     Import-Module (Join-Path $PSScriptRoot '..' 'NetDeploy.psd1') -Force
-    $examplePath = Join-Path $PSScriptRoot '..' 'examples' 'basic-two-routers.json'
+    $script:examplePath = Join-Path $PSScriptRoot '..' 'examples' 'basic-two-routers.json'
 }
 
 Describe 'Import-NetDeployConfig (configuratieparser)' {

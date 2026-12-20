@@ -1,6 +1,6 @@
 BeforeAll {
     Import-Module (Join-Path $PSScriptRoot '..' 'NetDeploy.psd1') -Force
-    $examplesDir = Join-Path $PSScriptRoot '..' 'examples'
+    $script:examplesDir = Join-Path $PSScriptRoot '..' 'examples'
 
     function Get-ValidTopology {
         # Telkens een NIEUWE geldige topologie, zodat elke test ze vrij kan aanpassen.
