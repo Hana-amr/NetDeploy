@@ -341,6 +341,27 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
   gaat verkeer naar andere netwerken naar de pc en niet naar onze routers.
 - `$Host` is een automatische variabele in PowerShell: daarom gebruik ik `$h` voor een host
 
+## 2026-12-21 – Statische routing
+
+**Gedaan**
+- `Private/Routing.ps1`: `Set-LabRouting` controleert IP-forwarding, verwijdert de default route
+  van routers, zet statische routes en geeft hosts hun gateway (`Set-StaticRoute`)
+
+**Waarom**
+- Docker geeft elke container een default route naar de Docker-gateway (.1). Hosts moeten
+  naar hun eigen router wijzen, anders gaat het verkeer naar de pc
+- Routers verliezen hun default route: geen "achterdeur", dus betrouwbare "mag niet bereiken"-testen
+- `ip route replace` in plaats van `add`: werkt ook als de route al bestaat (idempotent)
+- Forwarding wordt gecontroleerd, niet aangezet: dat kan enkel bij het aanmaken (experiment 15/12)
+
+**Getest**
+- PC1 → PC2: gelukt, ttl 62 (twee routers)
+- PC2 → Server1: gelukt, ttl 63 (één router)
+- PC1 → Server1: "Destination Net Unreachable" van R1, zoals bedoeld
+
+**Geleerd**
+- De ttl daalt met 1 per router: zo zie je hoeveel routers een pakket passeerde
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
