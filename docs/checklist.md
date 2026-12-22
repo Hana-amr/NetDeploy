@@ -42,7 +42,7 @@ Overzicht van wat af is en wat nog moet.
 - [x] Router- en host-containers deployen en verbinden met de juiste netwerken
 - [x] IP-adressen configureren (vaste IP's)
 - [x] IP-forwarding activeren op routers
-- [ ] Statische routing via `docker exec`
+- [x] Statische routing via `docker exec`
 - [ ] Opruimen (`Remove-NetDeployLab`)
 - [ ] Pester-tests met gemockte Docker
 
