@@ -292,6 +292,30 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Voorbeeldtopologie → alle vijf de controles geslaagd
 - Onbestaand image met `-NoPull` → fout bij de images, daarna stopt de preflight
 
+## 2026-12-19 – Docker-netwerken aanmaken
+
+**Gedaan**
+- `Private/Deployer.ps1`: `New-DeploymentState` (houdt bij wat er aangemaakt werd)
+  en `New-LabNetwork` (per netwerk een Docker bridge-netwerk)
+
+**Waarom**
+- Een Docker bridge-netwerk is een virtuele switch: containers erin kunnen elkaar rechtstreeks bereiken
+- `--subnet` is nodig om later vaste IP-adressen te kunnen geven
+- `--gateway` is het .1-adres dat Docker zelf gebruikt (berekend met `Get-DockerGateway`)
+- `--label netdeploy.lab=<naam>`: zo vinden preflight en opruimen alles van het lab terug
+- De state wordt meegegeven aan de functie: ook als er halverwege een fout is,
+  blijft bewaard wat er al aangemaakt werd (nodig voor het rapport)
+- Bij een fout: loggen, in de state zetten en stoppen (`throw`)
+
+**Getest**
+- Vier netwerken aangemaakt, gecontroleerd met `docker network ls` en `docker network inspect`
+- Opnieuw aanmaken → fout "already exists" opgevangen, stopt na het eerste netwerk
+- Met de hand opgeruimd met een filter op het label
+
+**Geleerd**
+- `List[object]` met `.Add()` groeit aan en blijft dezelfde lijst, ook in een andere functie
+- `throw` zonder tekst in een `catch` gooit dezelfde fout opnieuw
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
