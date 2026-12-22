@@ -37,7 +37,7 @@ Overzicht van wat af is en wat nog moet.
 ## Fase 3 – Deployen en routing (tegen do /12)
 
 - [x] Docker-wrapper (alle docker-commando's via één functie → mockbaar)
-- [ ] Preflight: Docker draait, image aanwezig, NET_ADMIN werkt, lab bestaat nog niet
+- [x] Preflight: Docker draait, image aanwezig, NET_ADMIN werkt, lab bestaat nog niet
 - [ ] Docker-netwerken aanmaken (subnet, gateway, label)
 - [ ] Router- en host-containers deployen en verbinden met de juiste netwerken
 - [ ] IP-adressen configureren (vaste IP's)

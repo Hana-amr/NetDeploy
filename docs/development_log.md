@@ -275,6 +275,23 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - `$LASTEXITCODE`: 0 = gelukt, iets anders = mislukt
 - `docker image inspect` schrijft `[]` vóór zijn foutmelding
 
+## 2026-12-19 – Preflight
+
+**Gedaan**
+- `Private/Preflight.ps1`: `Test-Prerequisite` controleert Docker CLI, Docker daemon,
+  images (met automatisch downloaden), NET_ADMIN en of het lab al bestaat
+
+**Waarom**
+- De validator controleert de JSON, de preflight de omgeving (pc en Docker)
+- Zonder preflight zou het deployen halverwege mislukken, met een half opgebouwd lab
+- De NET_ADMIN-test is mijn experiment van 03/12, nu automatisch
+- Zonder Docker of zonder image heeft verder controleren geen zin: daar stopt de preflight meteen
+- Labels (`netdeploy.lab=<naam>`) maken het mogelijk om alles van een lab terug te vinden
+
+**Getest**
+- Voorbeeldtopologie → alle vijf de controles geslaagd
+- Onbestaand image met `-NoPull` → fout bij de images, daarna stopt de preflight
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
