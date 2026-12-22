@@ -39,9 +39,9 @@ Overzicht van wat af is en wat nog moet.
 - [x] Docker-wrapper (alle docker-commando's via één functie → mockbaar)
 - [x] Preflight: Docker draait, image aanwezig, NET_ADMIN werkt, lab bestaat nog niet
 - [x] Docker-netwerken aanmaken (subnet, gateway, label)
-- [ ] Router- en host-containers deployen en verbinden met de juiste netwerken
-- [ ] IP-adressen configureren (vaste IP's)
-- [ ] IP-forwarding activeren op routers
+- [x] Router- en host-containers deployen en verbinden met de juiste netwerken
+- [x] IP-adressen configureren (vaste IP's)
+- [x] IP-forwarding activeren op routers
 - [ ] Statische routing via `docker exec`
 - [ ] Opruimen (`Remove-NetDeployLab`)
 - [ ] Pester-tests met gemockte Docker

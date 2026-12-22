@@ -316,6 +316,31 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - `List[object]` met `.Add()` groeit aan en blijft dezelfde lijst, ook in een andere functie
 - `throw` zonder tekst in een `catch` gooit dezelfde fout opnieuw
 
+## 2026-12-20 – Containers deployen
+
+**Gedaan**
+- `New-LabNode`: maakt een router- of hostcontainer aan, verbindt hem met zijn netwerken en start hem
+- `Invoke-LabDeployment`: eerst netwerken, dan routers, dan hosts
+
+**Waarom**
+- Drie stappen (create → network connect → start): een router zit in meerdere netwerken
+  en is bij het starten meteen volledig
+- Vaste IP's via `--ip`: Docker geeft meteen het juiste adres, eenvoudiger dan achteraf met `ip addr add`
+- `--cap-add NET_ADMIN` voor alle containers, `--sysctl net.ipv4.ip_forward=1` enkel voor routers
+- `tail -f /dev/null` houdt de container wakker, zodat ik er met `docker exec` commando's in kan uitvoeren
+- Labels `netdeploy.lab` en `netdeploy.role` om containers terug te vinden en te herkennen
+- Een host wordt omgezet naar een lijst met één interface, zodat routers en hosts dezelfde code gebruiken
+
+**Getest**
+- Vier netwerken en vijf containers gestart, zichtbaar in Docker Desktop
+- R2 heeft drie interfaces met de juiste IP's, IP-forwarding staat aan op de routers
+- PC1 → R1 (zelfde netwerk) lukt, PC1 → PC2 (ander netwerk) lukt nog niet: er zijn nog geen routes
+
+**Geleerd**
+- Docker geeft elke container een default route naar de Docker-gateway (.1). Zolang die er staat,
+  gaat verkeer naar andere netwerken naar de pc en niet naar onze routers.
+- `$Host` is een automatische variabele in PowerShell: daarom gebruik ik `$h` voor een host
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
