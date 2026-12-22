@@ -34,11 +34,11 @@ Overzicht van wat af is en wat nog moet.
 - [x] `examples/invalid-config.json` met bewuste fouten
 - [x] Pester-tests voor parser, IP-hulpfuncties en validator
 
-## Fase 3 – Deployen en routing (tegen do /12)
+## Fase 3 – Deployen en routing (kerstvakantie)
 
 - [x] Docker-wrapper (alle docker-commando's via één functie → mockbaar)
 - [x] Preflight: Docker draait, image aanwezig, NET_ADMIN werkt, lab bestaat nog niet
-- [ ] Docker-netwerken aanmaken (subnet, gateway, label)
+- [x] Docker-netwerken aanmaken (subnet, gateway, label)
 - [ ] Router- en host-containers deployen en verbinden met de juiste netwerken
 - [ ] IP-adressen configureren (vaste IP's)
 - [ ] IP-forwarding activeren op routers
