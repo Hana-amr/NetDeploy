@@ -252,6 +252,29 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Een foutmelding testen: `{ ... } | Should -Throw '*tekst*'`, met een scriptblok
 - `ConvertTo-Json` gaat standaard maar 2 niveaus diep: `-Depth 10` nodig voor de routers
 
+## 2026-12-19 – Docker-wrapper
+
+**Gedaan**
+- `Private/Docker.ps1`: `Invoke-Docker`, `Invoke-DockerChecked`, `Invoke-ContainerCommand`, `Get-ResourceName`
+
+**Waarom**
+- Alle docker-commando's via één functie: in Pester vervang ik die later door een mock,
+  zodat ik de deployer kan testen zonder echte containers
+- `Invoke-Docker` geeft altijd een resultaat (ook bij een fout), `Invoke-DockerChecked`
+  stopt bij een fout: zo kies ik per stap of een fout "normaal" mag zijn
+- Namen krijgen de prefix `nd-<lab>-` in kleine letters, zodat mijn lab niet botst met andere containers
+
+**Getest**
+- Docker-versie opvragen, onbestaand image, resourcenaam, commando in een container,
+  checked-versie bij een fout: alles zoals verwacht
+- Mijn Docker-versie is 29.9.2
+
+**Geleerd**
+- Splatting (`@Arguments`): elk element van een lijst wordt een apart argument
+- `2>&1` vangt ook de foutmeldingen van Docker op (stderr)
+- `$LASTEXITCODE`: 0 = gelukt, iets anders = mislukt
+- `docker image inspect` schrijft `[]` vóór zijn foutmelding
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
