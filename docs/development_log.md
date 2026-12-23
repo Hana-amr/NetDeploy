@@ -382,6 +382,29 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 
 **Geleerd**
 - `Write-Host` verschijnt meteen, objecten worden verzameld voor een tabel en verschijnen later
+
+## 2026-12-22 – Pester-tests met mock-Docker
+
+**Gedaan**
+- `tests/Deployment.Tests.ps1`: 10 tests voor netwerken, containers, routing en opruimen,
+  zonder echte Docker. In totaal nu 55 tests, allemaal geslaagd.
+
+**Waarom**
+- Een mock vervangt `Invoke-Docker` tijdens de test: hij noteert welk docker-commando
+  NetDeploy wilde uitvoeren en geeft een nep-resultaat terug
+- Dankzij de Docker-wrapper moet ik maar één functie mocken om alles te testen
+- Geen Docker nodig: de tests draaien overal en in een paar seconden
+- Fouten nabootsen (forwarding uit, "Operation not permitted", netwerk bestaat al)
+  is met een mock eenvoudig en met echte Docker moeilijk
+- `BeforeEach`: elke test begint met een lege lijst en een "alles lukt"-Docker,
+  een mock in een test overschrijft die alleen voor die test
+
+**Getest**
+- 10/10 geslaagd, ook met Docker Desktop uit
+- Alle tests samen: 55/55
+
+**Geleerd**
+- `-WhatIf` toont zijn meldingen ook tijdens tests: dat is normaal
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
