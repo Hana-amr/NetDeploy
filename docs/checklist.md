@@ -44,7 +44,7 @@ Overzicht van wat af is en wat nog moet.
 - [x] IP-forwarding activeren op routers
 - [x] Statische routing via `docker exec`
 - [x] Opruimen (`Remove-NetDeployLab`)
-- [ ] Pester-tests met gemockte Docker
+- [x] Pester-tests met gemockte Docker
 
 ## Fase 4 – Testen en rapporteren (kerstvakantie)
 
