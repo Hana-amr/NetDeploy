@@ -362,6 +362,26 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 **Geleerd**
 - De ttl daalt met 1 per router: zo zie je hoeveel routers een pakket passeerde
 
+## 2026-12-22 – Opruimen
+
+**Gedaan**
+- `Public/Remove-NetDeployLab.ps1`: verwijdert alle containers en netwerken van een lab,
+  op naam (`-Name`) of via het JSON-bestand (`-ConfigPath`)
+
+**Waarom**
+- Zoeken op label `netdeploy.lab=<naam>`: enkel wat NetDeploy zelf aanmaakte wordt verwijderd
+- Eerst containers, dan netwerken: een netwerk met aangesloten containers kan niet weg
+- `SupportsShouldProcess`: verwijderen is gevaarlijk, dus `-WhatIf` (tonen zonder te doen)
+  en `-Confirm` (toestemming per stap) werken automatisch, zoals bij `Remove-Item`
+- Een fout bij één resource is een waarschuwing, geen stop: zoveel mogelijk opruimen
+
+**Getest**
+- `-WhatIf` → 5 containers en 4 netwerken getoond, niets verwijderd
+- Echt opruimen → alles verwijderd, `docker ps` en `docker network ls` leeg
+- Opnieuw opruimen via `-ConfigPath` → "Geen resources gevonden", geen fout
+
+**Geleerd**
+- `Write-Host` verschijnt meteen, objecten worden verzameld voor een tabel en verschijnen later
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
