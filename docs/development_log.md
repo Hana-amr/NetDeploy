@@ -454,6 +454,33 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
   met de ping-uitvoer (Destination Net Unreachable)
 - Rapport zonder resultaten → crasht niet, alles "Niet uitgevoerd"
 
+## 2026-12-24 – Invoke-NetDeploy: alle fases in één commando
+
+**Gedaan**
+- `Public/Invoke-NetDeploy.ps1`: inlezen, validatie, preflight, deployment, routing,
+  connectiviteitstesten en rapport, na elkaar en automatisch
+- Parameters: -ValidateOnly, -SkipTests, -Cleanup, -Force, -NoRollback, -NoPull, -ReportPath, -LogDirectory
+
+**Waarom**
+- Mijn voorstel: de gebruiker voert één PowerShell-commando uit
+- `try / catch / finally`: bij een fout stoppen de volgende fases, maar het rapport komt er altijd (finally)
+- Bij validatie- of preflightfouten wordt er niets gedeployed
+- Rollback: faalt de deployment halverwege, dan wordt het halve lab automatisch opgeruimd
+- `$run.Stage` onthoudt de fase, zodat de foutmelding zegt waar het misliep
+- Elke run krijgt een eigen rapport en logbestand met datum en tijd in de naam
+
+**Getest**
+1. Volledige run → GESLAAGD, rapport en log aangemaakt
+2. Lab bestaat al → stopt bij de preflight
+3. -Force -Cleanup → bestaand lab eerst weg, alles getest, achteraf opgeruimd
+4. invalid-config.json → 9 fouten, niets gedeployed, rapport met de fouten
+5. Rollback: een ander netwerk blokkeerde 10.10.3.0/24 → lan1 en lan2 aangemaakt,
+   lan3 faalde ("Pool overlaps"), lan1 en lan2 automatisch weer verwijderd
+
+**Geleerd**
+- `finally` wordt altijd uitgevoerd, met of zonder fout
+- Een try/catch binnen een try/catch: binnen de rollback doen, dan de fout opnieuw gooien
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
