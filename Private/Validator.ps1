@@ -281,3 +281,30 @@ function Test-HostGateways {
         }
     }
 }
+
+function Test-TestDefinitions {
+    # Controleert de connectiviteitstesten: bestaan bron en doel, is de verwachting geldig?
+    param($Config)
+
+    $nodeNames = @(@($Config.routers.name) + @($Config.hosts.name) | Where-Object { $_ })
+
+    foreach ($t in $Config.tests) {
+        $label = "Test '$($t.source) -> $(if ($t.target) { $t.target } else { $t.targetIp })'"
+
+        if (-not $t.source -or $t.source -notin $nodeNames) {
+            New-ValidationError 'Connectiviteitstesten geldig' "${label}: bron '$($t.source)' bestaat niet."
+        }
+        if (-not $t.target -and -not $t.targetIp) {
+            New-ValidationError 'Connectiviteitstesten geldig' "${label}: geef een 'target' of een 'targetIp' op."
+        }
+        if ($t.target -and $t.target -notin $nodeNames) {
+            New-ValidationError 'Connectiviteitstesten geldig' "${label}: doel '$($t.target)' bestaat niet."
+        }
+        if ($t.targetIp -and -not (Test-IPv4Address $t.targetIp)) {
+            New-ValidationError 'Connectiviteitstesten geldig' "${label}: targetIp '$($t.targetIp)' is geen geldig IPv4-adres."
+        }
+        if ($t.expect -notin @('reachable', 'unreachable')) {
+            New-ValidationError 'Connectiviteitstesten geldig' "${label}: 'expect' moet 'reachable' of 'unreachable' zijn (gevonden: '$($t.expect)')."
+        }
+    }
+}

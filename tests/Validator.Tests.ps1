@@ -45,7 +45,7 @@ Describe 'Test-NetDeployConfig (validator)' {
             Get-FailedChecks (Get-ValidTopology) | Should -BeNullOrEmpty
         }
         It 'geeft voor elke controle een resultaat' {
-            (Test-NetDeployConfig -Path (Join-Path $examplesDir 'basic-two-routers.json')).Count | Should -Be 13
+            (Test-NetDeployConfig -Path (Join-Path $examplesDir 'basic-two-routers.json')).Count | Should -Be 14
         }
     }
 
@@ -132,6 +132,19 @@ Describe 'Test-NetDeployConfig (validator)' {
             $t = Get-ValidTopology
             $t.routers[0].routes[0].nextHop = '10.0.2.10'   # PC2 bestaat, maar R1 zit niet op lan2
             Get-FailedChecks $t | Should -Contain 'Routes naar onbestaande next hops'
+        }
+    }
+
+        Context 'Connectiviteitstesten' {
+        It 'detecteert een test naar een onbestaande node' {
+            $t = Get-ValidTopology
+            $t.tests = @( @{ source = 'PC1'; target = 'PC9'; expect = 'reachable' } )
+            Get-FailedChecks $t | Should -Contain 'Connectiviteitstesten geldig'
+        }
+        It 'detecteert een ongeldige verwachting' {
+            $t = Get-ValidTopology
+            $t.tests = @( @{ source = 'PC1'; target = 'PC2'; expect = 'misschien' } )
+            Get-FailedChecks $t | Should -Contain 'Connectiviteitstesten geldig'
         }
     }
 

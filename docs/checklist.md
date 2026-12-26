@@ -31,6 +31,7 @@ Overzicht van wat af is en wat nog moet.
   - [x] Unieke namen voor netwerken, routers en hosts
   - [x] Netwerk-, broadcast- en Docker-gatewayadres geweigerd
   - [x] Host-gateway is een routerinterface in het eigen subnet
+  - [x] Connectiviteitstesten geldig: bron, doel en verwachting (aanvulling) 
 - [x] `examples/invalid-config.json` met bewuste fouten
 - [x] Pester-tests voor parser, IP-hulpfuncties en validator
 
@@ -48,7 +49,7 @@ Overzicht van wat af is en wat nog moet.
 
 ## Fase 4 – Testen en rapporteren (kerstvakantie)
 
-- [ ] Connectiviteitstesten (ping) vergelijken met verwachte resultaten
+- [x] Connectiviteitstesten (ping) vergelijken met verwachte resultaten
 - [ ] HTML-rapport: validatie, deployment, connectiviteit, verschillen
 - [ ] `Invoke-NetDeploy`: één commando voor alle fases
 - [ ] Stoppen bij validatiefouten + rollback bij deploymentfouten
