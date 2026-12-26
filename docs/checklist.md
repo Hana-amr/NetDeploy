@@ -50,7 +50,7 @@ Overzicht van wat af is en wat nog moet.
 ## Fase 4 – Testen en rapporteren (kerstvakantie)
 
 - [x] Connectiviteitstesten (ping) vergelijken met verwachte resultaten
-- [ ] HTML-rapport: validatie, deployment, connectiviteit, verschillen
+- [x] HTML-rapport: validatie, deployment, connectiviteit, verschillen
 - [ ] `Invoke-NetDeploy`: één commando voor alle fases
 - [ ] Stoppen bij validatiefouten + rollback bij deploymentfouten
 - [ ] Integratietest op een echte topologie

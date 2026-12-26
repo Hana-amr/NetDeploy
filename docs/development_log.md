@@ -430,6 +430,30 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Docker Desktop stond nog uit: de fout "failed to connect to the docker API" toont waarom
   `Invoke-NetDeploy` straks eerst de preflight moet uitvoeren
 
+  ## 2026-12-23 – HTML-rapport
+
+**Gedaan**
+- `Private/Report.ps1`: `New-HtmlReport` maakt een HTML-rapport met vier samenvattingskaarten,
+  de topologie, validatie- en preflightresultaten, deploymentresultaten (netwerken, containers,
+  routing) en connectiviteit, met een aparte sectie voor de verschillen tussen verwacht en werkelijk
+- Hulpfuncties: `ConvertTo-HtmlText` (veilig maken), `ConvertTo-HtmlTable` (tabel bouwen),
+  `Get-SectionStatus` (status van een kaart)
+
+**Waarom**
+- De secties komen rechtstreeks uit mijn voorstel: validatieresultaten, deploymentresultaten, connectiviteit
+- HTML is tekst: een here-string `@" "@` vult de resultaten in met `$(...)`
+- `HtmlEncode`: tekens zoals < en > worden veilig getoond in plaats van als code uitgevoerd
+- Eén functie voor alle tabellen: mislukte rijen worden automatisch rood, met een badge per status
+- CSS in het bestand zelf: het rapport werkt zonder internet of extra bestanden
+- Rapporten komen in `reports/` (in `.gitignore`), de map wordt automatisch aangemaakt
+- Ook zonder resultaten werkt het rapport: secties tonen dan "Niet uitgevoerd"
+
+**Getest**
+- Rapport waarin alles slaagt → GESLAAGD, geen verschillen
+- Rapport met een bewust foute verwachting → MISLUKT, de test in het rood
+  met de ping-uitvoer (Destination Net Unreachable)
+- Rapport zonder resultaten → crasht niet, alles "Niet uitgevoerd"
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
