@@ -40,6 +40,7 @@ function Test-NetDeployConfig {
         'Dubbele IP-adressen'
         'Dubbele IP-adressen op routerinterfaces'
         'Routes naar onbestaande next hops'
+        'Connectiviteitstesten geldig'
     )
 
     $errors = @(Test-NetworkDefinitions -Config $Config) +
@@ -47,7 +48,8 @@ function Test-NetDeployConfig {
               @(Test-HostDefinitions    -Config $Config) +
               @(Test-HostGateways       -Config $Config) +
               @(Test-RouterDefinitions  -Config $Config) +
-              @(Test-DuplicateIps       -Config $Config)
+              @(Test-DuplicateIps       -Config $Config) +
+              @(Test-TestDefinitions    -Config $Config)
 
     if ($Quiet) {
         return ($errors.Count -eq 0)

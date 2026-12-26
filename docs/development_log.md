@@ -405,6 +405,31 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 
 **Geleerd**
 - `-WhatIf` toont zijn meldingen ook tijdens tests: dat is normaal
+
+## 2026-12-23 – Connectiviteitstesten
+
+**Gedaan**
+- `Private/Tester.ps1`: `Resolve-TestTarget` (naam → IP) en `Invoke-ConnectivityTest`
+  (ping vanuit de broncontainer, vergelijken met de verwachting)
+- Validator: nieuwe controle "Connectiviteitstesten geldig" (bron en doel bestaan,
+  targetIp is geldig, expect is reachable of unreachable)
+- Pester: test aangepast van 13 naar 14 controles, 2 nieuwe tests
+
+**Waarom**
+- De kern van mijn voorstel: niet alleen "werkt het?", maar "werkt het zoals ontworpen?".
+  Een verwachte "unreachable" is dus een geslaagde test.
+- De testen in de JSON werden nog niet gevalideerd: een fout doel of een foute
+  verwachting zou de tester verwarren
+
+**Getest**
+- Echte run: PC1 → PC2 en PC2 → Server1 reachable, PC1 → Server1 unreachable,
+  alle drie zoals verwacht
+- Pester: 57/57 geslaagd
+
+**Geleerd**
+- Docker Desktop stond nog uit: de fout "failed to connect to the docker API" toont waarom
+  `Invoke-NetDeploy` straks eerst de preflight moet uitvoeren
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
