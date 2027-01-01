@@ -56,7 +56,7 @@ Overzicht van wat af is en wat nog moet.
 - [ ] Integratietest op een echte topologie
 - [ ] Alle Pester-tests groen
 
-## Fase 5 – Afwerking (do 7/1 – 11/1)
+## Fase 5 – Afwerking (tot vr 8/1, 23u59 deadline)
 
 - [ ] Feedback van coaching 7/1 verwerkt
 - [ ] README volledig (installatie, gebruik, JSON-formaat, ontwerpkeuzes)
