@@ -522,6 +522,16 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - De integratietest alleen: geslaagd in ± 18 seconden, niets achtergebleven
 - Alle tests samen: 84/84
 
+## 2026-12-31 – README: installatie en gebruik
+
+**Gedaan**
+- README aangevuld met vereisten, installatie, snel starten, gebruik (alle parameters en commando's),
+  het JSON-formaat, resultaten, tests en problemen oplossen
+
+**Waarom**
+- Feedback van de docent: de README moet uitleggen hoe je de tool installeert en gebruikt
+- Iemand die de repo voor het eerst opent, moet zonder hulp een lab kunnen uitrollen
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
