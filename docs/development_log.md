@@ -503,6 +503,25 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Een mock kan een fout gooien (`throw`) om een mislukte fase na te bootsen
 - `?` in `Should -BeLike` is een jokerteken voor één teken (datumscheidingsteken hangt af van de taalinstelling)
 
+## 2026-12-31 – Integratietest 
+
+**Gedaan**
+- `tests/Integration.Tests.ps1`: rolt de voorbeeldtopologie echt uit in Docker, controleert de
+  connectiviteit en ruimt alles weer op. In totaal nu 84 tests, allemaal geslaagd.
+
+**Waarom**
+- Feedback van de docent: één integratietest met echte containers
+- De unit tests bewijzen dat elk onderdeel apart werkt (met mocks); de integratietest bewijst
+  dat alles samen echt werkt
+- Eigen labnaam `integration`: botst nooit met een lab dat ik zelf heb draaien
+- `-Force -Cleanup`: de test laat de pc proper achter
+- `-Tag 'Integration'`: apart te draaien, of over te slaan met `-ExcludeTag Integration`
+- Draait Docker niet, dan wordt de test overgeslagen (`Set-ItResult -Skipped`) in plaats van te falen
+
+**Getest**
+- De integratietest alleen: geslaagd in ± 18 seconden, niets achtergebleven
+- Alle tests samen: 84/84
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel

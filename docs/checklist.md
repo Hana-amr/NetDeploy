@@ -53,7 +53,7 @@ Overzicht van wat af is en wat nog moet.
 - [x] HTML-rapport: validatie, deployment, connectiviteit, verschillen
 - [x] `Invoke-NetDeploy`: één commando voor alle fases
 - [x] Stoppen bij validatiefouten + rollback bij deploymentfouten
-- [ ] Integratietest op een echte topologie
+- [x] Integratietest op een echte topologie
 - [x] Pester-tests voor connectiviteitstesten, rapport en `Invoke-NetDeploy` (feedback docent)
 - [x] Alle Pester-tests groen
 
