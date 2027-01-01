@@ -54,7 +54,8 @@ Overzicht van wat af is en wat nog moet.
 - [x] `Invoke-NetDeploy`: één commando voor alle fases
 - [x] Stoppen bij validatiefouten + rollback bij deploymentfouten
 - [ ] Integratietest op een echte topologie
-- [ ] Alle Pester-tests groen
+- [x] Pester-tests voor connectiviteitstesten, rapport en `Invoke-NetDeploy` (feedback docent)
+- [x] Alle Pester-tests groen
 
 ## Fase 5 – Afwerking (tot vr 8/1, 23u59 deadline)
 
