@@ -481,6 +481,28 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - `finally` wordt altijd uitgevoerd, met of zonder fout
 - Een try/catch binnen een try/catch: binnen de rollback doen, dan de fout opnieuw gooien
 
+## 2026-12-30 – Tests voor fase 4 
+
+**Gedaan**
+- `tests/Tester.Tests.ps1` (8 tests): naam → IP, juiste ping-commando, vergelijking met de verwachting
+- `tests/Report.Tests.ps1` (7 tests): bestand en map aanmaken, GESLAAGD/MISLUKT, rode rij en verschillen,
+  "Niet uitgevoerd" zonder resultaten, HTML-tekens veilig, Belgische datum
+- `tests/InvokeNetDeploy.Tests.ps1` (11 tests): volledige run, stoppen bij elke soort fout,
+  rollback bij deployment- en routingfouten, -NoRollback, -ValidateOnly, -Force, -SkipTests
+- In totaal nu 83 tests, allemaal geslaagd
+
+**Waarom**
+- Connectiviteitstesten: de mock bepaalt of ping lukt, zo test ik dat een verwachte "unreachable"
+  geslaagd is en een onverwachte niet
+- Rapport: geen mock nodig; ik maak zelf een run-object en lees het HTML-bestand na
+- Invoke-NetDeploy: ik mock de fases zelf (niet Docker), want die hebben al eigen tests.
+  Hier test ik de regie: volgorde, stoppen bij fouten, rollback.
+
+**Geleerd**
+- `Should -Invoke ... -Times 0 -Exactly` bewijst dat iets NIET gebeurde (bv. geen deployment na een validatiefout)
+- Een mock kan een fout gooien (`throw`) om een mislukte fase na te bootsen
+- `?` in `Should -BeLike` is een jokerteken voor één teken (datumscheidingsteken hangt af van de taalinstelling)
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
