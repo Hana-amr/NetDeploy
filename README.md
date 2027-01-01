@@ -76,17 +76,6 @@ NetDeploy/
 - Docker Desktop (Linux-containers)
 - Pester 5 (voor de tests)
 
-## Planning
-
-| Datum | Fase |
-|---|---|
-| do 3/12 | Fundament: structuur, JSON-formaat, NET_ADMIN-experiment |
-| do 10/12 | Inlezen en valideren |
-| do 17/12 | Deployen en routing |
-| kerstvakantie | Testen, rapportering, centraal commando |
-| do 7/1 | Volledige demo en feedback |
-| 12–13/1 | Verdediging |
-
 ## Bronnen
 
 - [PowerShell-documentatie (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/scripting/overview)
