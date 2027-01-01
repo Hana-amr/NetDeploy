@@ -60,7 +60,7 @@ Overzicht van wat af is en wat nog moet.
 ## Fase 5 – Afwerking (tot vr 8/1, 23u59 deadline)
 
 - [ ] Feedback van coaching 7/1 verwerkt
-- [ ] README volledig (installatie, gebruik, JSON-formaat, ontwerpkeuzes)
+- [x] README volledig (installatie, gebruik, JSON-formaat, ontwerpkeuzes)
 - [ ] Release/tag `v1.0`
 - [ ] Demo-scenario voor de verdediging uitgeschreven
 - [ ] Verdediging voorbereid: elk onderdeel kunnen uitleggen (zie development_log)
