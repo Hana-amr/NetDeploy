@@ -544,6 +544,18 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
   verwachte connectiviteit testen, rapport en rollback
 - Ook opgenomen waar de andere tools sterker zijn, voor een eerlijke vergelijking
 
+## Gedetailleerde bronvermelding 
+
+**Gedaan**
+- `docs/bronnen.md`: bronnen per onderwerp (Docker, netwerken, PowerShell, Pester), met per bron waarvoor ik ze gebruikt heb
+- README: verwijzing naar `docs/bronnen.md`
+
+**Waarom**
+- De specifieke pagina's in plaats van algemene documentatiesites, zodat duidelijk is welke bron bij welk onderdeel hoort
+
+**Getest**
+- `Invoke-Pester ./tests -ExcludeTag Integration`: 83 geslaagd, integratietest overgeslagen
+
 
 <!-- Sjabloon voor een nieuwe sessie:
 
