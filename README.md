@@ -16,7 +16,9 @@ netwerken aanmaken, systemen verbinden, routing configureren en controleren of a
 Tools zoals Docker Compose en Containerlab kunnen containers uitrollen, maar controleren niet
 automatisch of een topologie logisch correct is opgebouwd en werkt zoals verwacht.
 Configuratiefouten worden daardoor pas tijdens het testen ontdekt.
- 
+
+Een uitgewerkte vergelijking met Docker Compose en Containerlab staat in [`docs/vergelijking.md`](docs/vergelijking.md).
+
 ## Oplossing
  
 De gebruiker beschrijft de topologie (netwerken, routers, hosts en verwachte connectiviteit)
@@ -265,6 +267,7 @@ NetDeploy/
 │   ├── research.md                  onderzoek en experimenten
 │   ├── json-formaat.md              alle velden en validatiecontroles
 │   └── problemen-oplossen.md        foutmeldingen en oplossingen
+│   ├── vergelijking.md              vergelijking met Docker Compose en Containerlab
 ├── .gitignore
 ├── NetDeploy.psd1                 module-manifest
 ├── NetDeploy.psm1                 laadt alle functies
