@@ -266,8 +266,9 @@ NetDeploy/
 │   ├── development_log.md           ontwikkellogboek
 │   ├── research.md                  onderzoek en experimenten
 │   ├── json-formaat.md              alle velden en validatiecontroles
-│   └── problemen-oplossen.md        foutmeldingen en oplossingen
+│   ├── problemen-oplossen.md        foutmeldingen en oplossingen
 │   ├── vergelijking.md              vergelijking met Docker Compose en Containerlab
+│   └── bronnen.md                   bronvermelding per onderwerp
 ├── .gitignore
 ├── NetDeploy.psd1                 module-manifest
 ├── NetDeploy.psm1                 laadt alle functies
@@ -286,8 +287,4 @@ NetDeploy/
 
 ## Bronnen
 
-- [PowerShell-documentatie (Microsoft Learn)](https://learn.microsoft.com/en-us/powershell/scripting/overview)
-- [Docker-documentatie](https://docs.docker.com/get-started/docker-overview/)
-- [Pester-documentatie](https://pester.dev/docs/quick-start)
-- [JSON](https://www.json.org/json-en.html)
-- [netshoot (troubleshooting-container)](https://github.com/nicolaka/netshoot)
+De volledige bronvermelding, per onderwerp en met waarvoor elke bron gebruikt werd, staat in [`docs/bronnen.md`](docs/bronnen.md).
