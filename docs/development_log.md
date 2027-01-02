@@ -532,6 +532,19 @@ Dit logboek gebruik ik ook om mijn verdediging voor te bereiden.
 - Feedback van de docent: de README moet uitleggen hoe je de tool installeert en gebruikt
 - Iemand die de repo voor het eerst opent, moet zonder hulp een lab kunnen uitrollen
 
+## 2027-01-01 – Vergelijking met Docker Compose en Containerlab (feedback docent)
+
+**Gedaan**
+- `docs/vergelijking.md`: vergelijking van NetDeploy met Docker Compose en Containerlab, met bronnen
+- README: verwijzing naar de vergelijking onder "Probleemstelling" en `vergelijking.md` toegevoegd aan de projectstructuur
+
+**Waarom**
+- Feedback van de docent: wat doet mijn tool dat Docker Compose en Containerlab niet doen?
+- Wat NetDeploy toevoegt: inhoudelijke validatie vóór de deployment, automatische routing,
+  verwachte connectiviteit testen, rapport en rollback
+- Ook opgenomen waar de andere tools sterker zijn, voor een eerlijke vergelijking
+
+
 <!-- Sjabloon voor een nieuwe sessie:
 
 ## Datum – Titel
