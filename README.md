@@ -4,9 +4,6 @@ NetDeploy is een PowerShell-module die een netwerktopologie beschrijft in een JS
 die topologie **valideert**, **uitrolt in Docker**, **routing configureert**, **connectiviteit test**
 en de resultaten in een **HTML-rapport** zet.
  
-```powershell
-Invoke-NetDeploy -ConfigPath ./examples/basic-two-routers.json
-```
  
 ## Probleemstelling
  
